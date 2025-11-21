@@ -1,23 +1,42 @@
-#AI/ML Intern Assignment
+# Trigram Language Model
 
-Welcome to the AI/ML Intern assignment! This project is designed to test your core Python skills and your ability to design and build a clean and efficient system from scratch.
+This directory contains the core assignment files for the Trigram Language Model.  
+The model learns word patterns using trigrams (N=3) and generates text based on probability distributions.
 
-## Quick Start
+---
 
-1. Clone or fork this repository.
-2. Install the required dependencies: `pip install -r requirements.txt`
-3. Open the trigram-assignment/src/ngram_model.py file and implement the TrigramModel class.
-4. Run the tests to check your implementation: `pytest trigram-assignment/tests/test_ngram.py`
+## How to Run
 
+### 1. Create Virtual Environment
+python -m venv venv
+venv\Scripts\activate # Windows
 
-## Instructions
+OR
+source venv/bin/activate # Linux/Mac
 
-1. Any changes to env should be updated in `requirements.txt`.
-2. Mention the steps to run your code in `trigram-assignment/README.md`.
-3. Feel free to make any changes to the existing code.
-4. Please document your design choices in the `evaluation.md` file. This should be a 1-page summary of the decisions you made and why you made them. And all the steps to for us to test.
-5. Please mind the second task is optional.
+shell
+Copy code
 
+### 2. Install Requirements
+pip install -r requirements.txt
 
+shell
+Copy code
 
-For more detailed instructions, please refer to the `ASSIGNMENT.md` file.
+### 3. Run Tests
+pytest -q
+
+css
+Copy code
+
+### 4. Example Usage
+Run the commands below in a Python file or REPL:
+```python
+from src.ngram_model import TrigramModel
+
+with open("data/frankenstein.txt", "r", encoding="utf-8") as f:
+    text = f.read()
+
+model = TrigramModel()
+model.fit(text)
+print(model.generate(max_words=50))

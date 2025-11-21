@@ -22,5 +22,3 @@ def test_short_text():
     model.fit(text)
     generated_text = model.generate()
     assert isinstance(generated_text, str)
-
-
